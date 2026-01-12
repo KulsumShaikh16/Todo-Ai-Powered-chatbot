@@ -5,9 +5,11 @@ A comprehensive full-stack todo application built with modern web technologies, 
 ## 🚀 Features
 
 - **Full-stack application**: Complete with both frontend and backend components
-- **Authentication**: Secure user registration and login functionality
+- **AI Chatbot Assistant**: Natural language task management with tool use
+- **Multi-Provider Support**: Switch between **Google Gemini** and **Cohere** for AI assistance
+- **Authentication**: Secure user registration and login functionality using Better Auth
 - **Todo Management**: Create, read, update, and delete todo items
-- **Responsive UI**: Modern UI that works on desktop and mobile devices
+- **Responsive UI**: Modern UI using Glassmorphism and Tailwind CSS
 - **Secure API**: Protected endpoints with JWT authentication
 - **Database Integration**: PostgreSQL database with Neon for real-time data storage
 
@@ -94,7 +96,11 @@ Todo Full-Stack Web Application/
 5. Set up environment variables (use `.env.example` as reference):
    ```bash
    cp .env.example .env
-   # Edit .env with your actual configuration
+   # Edit .env with your actual configuration:
+   # DATABASE_URL=...
+   # GEMINI_API_KEY=...
+   # COHERE_API_KEY=...
+   # BETTER_AUTH_SECRET=...
    ```
 
 6. Run the development server:

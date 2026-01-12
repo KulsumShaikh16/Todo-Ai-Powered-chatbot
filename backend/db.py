@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Generator
 from sqlmodel import create_engine, Session, SQLModel, select, text
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from models import User, Todo
+from models import User, Todo, Conversation, Message
 import uuid
 from passlib.context import CryptContext
 

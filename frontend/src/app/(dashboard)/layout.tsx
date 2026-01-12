@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { LoadingPage } from '@/components/ui/loading';
+import { ChatInterface } from '@/components/ChatInterface';
 
 export default function DashboardLayout({
   children,
@@ -27,5 +28,10 @@ export default function DashboardLayout({
     return null;
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <ChatInterface />
+    </>
+  );
 }

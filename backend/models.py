@@ -75,6 +75,73 @@ class Todo(SQLModel, table=True):
     )
 
 
+class Conversation(SQLModel, table=True):
+    """Conversation model for tracking chat sessions.
+
+    Table: conversations
+    """
+    __tablename__ = "conversations"
+
+    id: Optional[int] = Field(
+        default=None,
+        primary_key=True,
+        description="Unique conversation identifier"
+    )
+    user_id: str = Field(
+        foreign_key="users.id",
+        nullable=False,
+        index=True,
+        description="Owner of this conversation"
+    )
+    title: Optional[str] = Field(
+        default="New Conversation",
+        description="Optional title for the conversation"
+    )
+    created_at: datetime = Field(
+        default_factory=datetime.utcnow,
+        description="Creation timestamp"
+    )
+    updated_at: datetime = Field(
+        default_factory=datetime.utcnow,
+        description="Last message timestamp"
+    )
+
+
+class Message(SQLModel, table=True):
+    """Message model for storing individual chat messages.
+
+    Table: messages
+    """
+    __tablename__ = "messages"
+
+    id: Optional[int] = Field(
+        default=None,
+        primary_key=True,
+        description="Unique message identifier"
+    )
+    conversation_id: int = Field(
+        foreign_key="conversations.id",
+        nullable=False,
+        index=True,
+        description="Parent conversation"
+    )
+    user_id: str = Field(
+        foreign_key="users.id",
+        nullable=False,
+        description="Author ID (to double check ownership)"
+    )
+    role: str = Field(
+        description="Role of the author: 'user' or 'assistant'"
+    )
+    content: str = Field(
+        description="Text content of the message"
+    )
+    created_at: datetime = Field(
+        default_factory=datetime.utcnow,
+        description="Timestamp when message was sent"
+    )
+
+
 # Pydantic models for API requests/responses
 class TodoCreate(SQLModel):
     """Model for creating a new todo."""
@@ -132,3 +199,19 @@ class AuthResponse(SQLModel):
     user: UserResponse
     token: str
     expires_at: int
+
+
+# Chat API models
+class ChatRequest(SQLModel):
+    """Model for chat request."""
+    conversation_id: Optional[int] = None
+    message: str
+    provider: Optional[str] = Field(default="gemini", description="LLM provider: 'gemini' or 'cohere'")
+
+
+class ChatResponse(SQLModel):
+    """Model for chat response."""
+    conversation_id: int
+    response: str
+    provider: str
+    # metadata can be added later as a dict if needed

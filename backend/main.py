@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from db import init_db, settings
 from routes.tasks import router as tasks_router
 from routes.auth import router as auth_router
+from routes.agent_engine import router as agent_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -68,6 +69,7 @@ app.add_middleware(
 # Include routers
 app.include_router(auth_router)
 app.include_router(tasks_router)
+app.include_router(agent_router)
 
 
 @app.get("/health")
